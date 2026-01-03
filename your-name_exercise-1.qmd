@@ -15,23 +15,7 @@ format:
     toc: true
 ---
 
-
-# Task 1: Session check-in
-
-Three interesting or exciting things:
-
-1. Something
-2. Something
-3. Something
-
-Three muddy or unclear things:
-
-1. Something
-2. Something
-3. Something
-
-
-# Task 2: Penguins
+# Task 1: Penguins
 
 ## Data description
 
@@ -153,7 +137,7 @@ Here are the average weights of male penguins across the three islands:
 Insert a chunk below and use `filter()`, `group_by()`, and `summarize()` to re-create that dataset:
 
 
-# Task 3: Extension
+# Task 2: Extension
 
 Copy the code for one of your plots or tables above and paste it into the chunk below. Do some extra things to it, like changing the labels, changing the colors, adding a new geom, plotting a different variable from the dataset, changing the theme, or whatever. **This is your chance to play around and explore.**
 
