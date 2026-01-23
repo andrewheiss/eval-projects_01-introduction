@@ -46,14 +46,7 @@ format:
     toc: true
 ---
 
-# Task 1: Session check-in
-
-::: {.callout-tip title="Answer"}
-Hopefully you wrote some interesting and muddy things!
-:::
-
-
-# Task 2: Penguins
+# Task 1: Penguins
 
 ## Data description
 
@@ -190,7 +183,7 @@ penguins |>
 :::
 
 
-# Task 3: Extension
+# Task 2: Extension
 
 Copy the code for one of your plots or tables above and paste it into the chunk below. Do some extra things to it, like calculating a different summary statistic, adding labels to the plot, changing the colors, adding a new geom, plotting a different variable from the dataset, changing the theme, or whatever. **This is your chance to play around and explore.**
 
