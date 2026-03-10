@@ -13,9 +13,23 @@ format:
         dpi: 300
   typst:
     toc: true
+    toc-title: Contents
+    output-file: PREFIX_01-problem-set.pdf
+    pdf-standard: ua-1
+    callout-appearance: minimal
+    include-in-header: 
+      text: |
+        // TOC stuff
+        // Make the title centered and slightly smaller than a full heading
+        #show outline: it => {
+          show heading: it => align(center, text(size: 0.75em, it))
+          it
+        }
     include-before-body: 
       text: |
-        #show link: set text(fill: rgb("e16462"))
+        // Color links with pink-ish red from viridis plasma: 
+        // viridisLite::viridis(8, option = "inferno", begin = 0.1, end = 0.9)[4]
+        #show link: set text(fill: rgb("a52c60"))
 
         // Keep track of previous heading levels
         #let last-heading-level = state("last-heading-level", 0)
@@ -71,6 +85,7 @@ Run the code chunk below to see a plot.
 #| label: recreate-me-1
 #| echo: false
 #| ref.label: recreation-plot-1
+#| opts.label: true
 ```
 
 Use `ggplot()` in the chunk below to re-create the plot above.
@@ -79,6 +94,12 @@ Use `ggplot()` in the chunk below to re-create the plot above.
 
 ```{r}
 #| label: recreation-plot-1
+#| fig-alt: |
+#|   Scatter chart of penguin bill length (mm) along the x-axis and body
+#|   mass (g) along the y-axis, with points colored by species. Three
+#|   clusters are visible: Gentoo penguins have longer bills and higher body
+#|   mass, while Adelie and Chinstrap penguins have shorter bills and lower
+#|   body mass.
 
 ggplot(penguins, aes(x = bill_len, y = body_mass, color = species)) +
   geom_point()
@@ -94,6 +115,7 @@ Run the code chunk below to see a plot.
 #| label: recreate-me-2
 #| echo: false
 #| ref.label: recreation-plot-2
+#| opts.label: true
 ```
 
 Use `ggplot()` in the chunk below to re-create the plot above (hint---it's a histogram with a bin width of 200 grams).
@@ -102,6 +124,12 @@ Use `ggplot()` in the chunk below to re-create the plot above (hint---it's a his
 
 ```{r}
 #| label: recreation-plot-2
+#| fig-alt: |
+#|   Faceted histogram with two panels, one for female and one for male
+#|   penguins. Body mass (g) is along the x-axis, with a bin width of 200 g.
+#|   Both distributions are roughly unimodal; male penguins are generally
+#|   heavier, with the male distribution shifted noticeably to the right
+#|   compared to females.
 
 ggplot(penguins, aes(x = body_mass, fill = sex)) +
   geom_histogram(binwidth = 200) +
@@ -118,6 +146,7 @@ Run the code chunk below to see a plot.
 #| label: recreate-me-3
 #| echo: false
 #| ref.label: recreation-plot-3
+#| opts.label: true
 ```
 
 Insert a new chunk below and use `ggplot()` re-create the plot above.
@@ -126,6 +155,14 @@ Insert a new chunk below and use `ggplot()` re-create the plot above.
 
 ```{r}
 #| label: recreation-plot-3
+#| fig-alt: |
+#|   Faceted scatter chart with three panels, one per species (Adelie,
+#|   Chinstrap, Gentoo). Flipper length (mm) is along the x-axis and body
+#|   mass (g) along the y-axis, with points colored by island. A positive
+#|   relationship between flipper length and body mass appears in all three
+#|   panels. The Gentoo panel shows the largest birds overall; the Adelie
+#|   panel contains points from all three islands, while Chinstrap penguins
+#|   appear only on Dream Island.
 
 ggplot(penguins, aes(x = flipper_len, y = body_mass, color = island)) +
   geom_point() +
@@ -193,15 +230,21 @@ Hopefully you did something neat! Here's something I did:
 
 ```{r}
 #| label: extension
+#| fig-alt: |
+#|   Scatter chart of flipper length (mm) along the x-axis and body mass (g)
+#|   along the y-axis. Points are colored by species. A single blue OLS
+#|   regression line with a confidence band is fitted across all species and
+#|   slopes steeply upward, showing a strong positive relationship between
+#|   flipper length and body mass overall.
 #| message: false
 
 ggplot(penguins, aes(x = flipper_len, y = body_mass)) +
   geom_point(aes(color = species)) +
   geom_smooth(method = "lm") +
   labs(
-    x = "Flipper length (mm)", 
-    y = "Body mass (g)", 
-    color = "Species", 
+    x = "Flipper length (mm)",
+    y = "Body mass (g)",
+    color = "Species",
     title = "Penguins!"
   )
 ```
